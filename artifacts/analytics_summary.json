@@ -1,0 +1,586 @@
+{
+  "dataset_inventory": [
+    {
+      "name": "SLQ_H.csv",
+      "rows": 6464,
+      "cols": 4,
+      "unique_participants": 6464,
+      "cohort_overlap": 6464,
+      "overlap_pct": 100.0,
+      "description": "Sleep Disorders Questionnaire (targets & duration)"
+    },
+    {
+      "name": "DEMO_H.csv",
+      "rows": 10175,
+      "cols": 47,
+      "unique_participants": 10175,
+      "cohort_overlap": 6464,
+      "overlap_pct": 100.0,
+      "description": "Demographics & Socioeconomic Status"
+    },
+    {
+      "name": "PAXDAY_H.csv",
+      "rows": 69018,
+      "cols": 15,
+      "unique_participants": 7776,
+      "cohort_overlap": 5432,
+      "overlap_pct": 84.0,
+      "description": "Actigraphy Daily Summary (69k+ objective days)"
+    },
+    {
+      "name": "PAXHD_H.csv",
+      "rows": 8913,
+      "cols": 9,
+      "unique_participants": 8913,
+      "cohort_overlap": 6266,
+      "overlap_pct": 96.9,
+      "description": "Actigraphy Monitor Header (device hand, orientation, span)"
+    },
+    {
+      "name": "DPQ_H.csv",
+      "rows": 5924,
+      "cols": 11,
+      "unique_participants": 5924,
+      "cohort_overlap": 5924,
+      "overlap_pct": 91.6,
+      "description": "Mental Health PHQ-9 Depression Screener"
+    },
+    {
+      "name": "BMX_H.csv",
+      "rows": 9813,
+      "cols": 26,
+      "unique_participants": 9813,
+      "cohort_overlap": 6266,
+      "overlap_pct": 96.9,
+      "description": "Body Measures (BMI, waist, weight, sagittal diameter)"
+    },
+    {
+      "name": "BPX_H.csv",
+      "rows": 9813,
+      "cols": 23,
+      "unique_participants": 9813,
+      "cohort_overlap": 6266,
+      "overlap_pct": 96.9,
+      "description": "Blood Pressure & Resting Pulse"
+    },
+    {
+      "name": "PAQ_H.csv",
+      "rows": 9484,
+      "cols": 96,
+      "unique_participants": 9484,
+      "cohort_overlap": 6464,
+      "overlap_pct": 100.0,
+      "description": "Physical Activity & Sedentary Behavior"
+    },
+    {
+      "name": "DR1TOT_H.csv",
+      "rows": 9813,
+      "cols": 168,
+      "unique_participants": 9813,
+      "cohort_overlap": 6266,
+      "overlap_pct": 96.9,
+      "description": "Dietary Interview Total Nutrients (caffeine, sugar, macros)"
+    }
+  ],
+  "kpis": {
+    "total_participants": 6464,
+    "total_actigraphy_days": 69018,
+    "total_engineered_features": 91,
+    "mean_sleep_hours": 6.95,
+    "mean_actigraphy_sleep_hours": 7.09,
+    "short_sleep_pct": 36.7,
+    "trouble_sleeping_pct": 24.5,
+    "sleep_disorder_pct": 9.0,
+    "mean_phq9": 3.33,
+    "mean_bmi": 28.7
+  },
+  "sleep_distribution": [
+    {
+      "hours": "<=3h",
+      "count": 63,
+      "pct": 1.0,
+      "trouble_pct": 61.9,
+      "disorder_pct": 31.7,
+      "mean_phq9": 6.94,
+      "mean_bmi": 32.4,
+      "mean_act_sleep": 7.28
+    },
+    {
+      "hours": "4h",
+      "count": 240,
+      "pct": 3.7,
+      "trouble_pct": 57.9,
+      "disorder_pct": 19.7,
+      "mean_phq9": 6.01,
+      "mean_bmi": 29.9,
+      "mean_act_sleep": 6.85
+    },
+    {
+      "hours": "5h",
+      "count": 557,
+      "pct": 8.6,
+      "trouble_pct": 39.0,
+      "disorder_pct": 14.9,
+      "mean_phq9": 4.5,
+      "mean_bmi": 30.0,
+      "mean_act_sleep": 6.74
+    },
+    {
+      "hours": "6h",
+      "count": 1507,
+      "pct": 23.3,
+      "trouble_pct": 27.4,
+      "disorder_pct": 9.8,
+      "mean_phq9": 3.54,
+      "mean_bmi": 29.0,
+      "mean_act_sleep": 6.81
+    },
+    {
+      "hours": "7h",
+      "count": 1707,
+      "pct": 26.4,
+      "trouble_pct": 19.4,
+      "disorder_pct": 6.9,
+      "mean_phq9": 2.61,
+      "mean_bmi": 28.3,
+      "mean_act_sleep": 7.03
+    },
+    {
+      "hours": "8h",
+      "count": 1790,
+      "pct": 27.7,
+      "trouble_pct": 17.0,
+      "disorder_pct": 6.0,
+      "mean_phq9": 2.77,
+      "mean_bmi": 28.2,
+      "mean_act_sleep": 7.25
+    },
+    {
+      "hours": "9h",
+      "count": 366,
+      "pct": 5.7,
+      "trouble_pct": 20.5,
+      "disorder_pct": 9.0,
+      "mean_phq9": 3.3,
+      "mean_bmi": 28.3,
+      "mean_act_sleep": 7.72
+    },
+    {
+      "hours": "10h",
+      "count": 168,
+      "pct": 2.6,
+      "trouble_pct": 22.6,
+      "disorder_pct": 8.4,
+      "mean_phq9": 4.04,
+      "mean_bmi": 29.4,
+      "mean_act_sleep": 8.28
+    },
+    {
+      "hours": ">=11h",
+      "count": 56,
+      "pct": 0.9,
+      "trouble_pct": 30.4,
+      "disorder_pct": 10.7,
+      "mean_phq9": 6.54,
+      "mean_bmi": 28.9,
+      "mean_act_sleep": 8.88
+    }
+  ],
+  "actigraphy_insights": {
+    "n_with_actigraphy": 5411,
+    "mean_weekday_sleep_hrs": 6.99,
+    "mean_weekend_sleep_hrs": 7.35,
+    "mean_social_jetlag_mins": 21.8,
+    "mean_mims_daily": 10790.3,
+    "mean_lux_daily": 140179.0,
+    "mean_self_vs_act_gap_hrs": -0.16,
+    "by_sleep_cat": [
+      {
+        "category": "Very Short (<6h)",
+        "count": 860,
+        "self_sleep_hrs": 4.55,
+        "act_sleep_hrs": 6.81,
+        "act_mims": 11035.0,
+        "social_jetlag_min": 29.5
+      },
+      {
+        "category": "Insufficient (6-6.9h)",
+        "count": 1507,
+        "self_sleep_hrs": 6.0,
+        "act_sleep_hrs": 6.81,
+        "act_mims": 10970.0,
+        "social_jetlag_min": 27.4
+      },
+      {
+        "category": "Optimal (7-9h)",
+        "count": 3863,
+        "self_sleep_hrs": 7.65,
+        "act_sleep_hrs": 7.2,
+        "act_mims": 10752.0,
+        "social_jetlag_min": 19.2
+      },
+      {
+        "category": "Long (>9h)",
+        "count": 224,
+        "self_sleep_hrs": 10.46,
+        "act_sleep_hrs": 8.41,
+        "act_mims": 9356.0,
+        "social_jetlag_min": -3.7
+      }
+    ]
+  },
+  "mental_health_tiers": [
+    {
+      "tier": "Minimal (0-4)",
+      "count": 4025,
+      "trouble_pct": 19.1,
+      "disorder_pct": 6.9,
+      "short_sleep_pct": 34.2,
+      "mean_sleep_hrs": 6.99
+    },
+    {
+      "tier": "Mild (5-9)",
+      "count": 850,
+      "trouble_pct": 42.0,
+      "disorder_pct": 13.6,
+      "short_sleep_pct": 46.8,
+      "mean_sleep_hrs": 6.71
+    },
+    {
+      "tier": "Moderate (10-14)",
+      "count": 318,
+      "trouble_pct": 55.2,
+      "disorder_pct": 21.1,
+      "short_sleep_pct": 51.4,
+      "mean_sleep_hrs": 6.54
+    },
+    {
+      "tier": "Mod-Severe (15+)",
+      "count": 199,
+      "trouble_pct": 61.3,
+      "disorder_pct": 35.5,
+      "short_sleep_pct": 51.3,
+      "mean_sleep_hrs": 6.58
+    }
+  ],
+  "bmi_tiers": [
+    {
+      "category": "Underweight (<18.5)",
+      "count": 132,
+      "disorder_pct": 3.0,
+      "trouble_pct": 21.2,
+      "short_sleep_pct": 31.8,
+      "mean_sbp": 116.2
+    },
+    {
+      "category": "Normal (18.5-24.9)",
+      "count": 1922,
+      "disorder_pct": 3.8,
+      "trouble_pct": 19.1,
+      "short_sleep_pct": 33.4,
+      "mean_sbp": 118.3
+    },
+    {
+      "category": "Overweight (25-29.9)",
+      "count": 1905,
+      "disorder_pct": 6.6,
+      "trouble_pct": 23.2,
+      "short_sleep_pct": 36.2,
+      "mean_sbp": 122.0
+    },
+    {
+      "category": "Obese I (30-34.9)",
+      "count": 1215,
+      "disorder_pct": 12.6,
+      "trouble_pct": 27.3,
+      "short_sleep_pct": 38.0,
+      "mean_sbp": 124.4
+    },
+    {
+      "category": "Obese II+ (35+)",
+      "count": 1012,
+      "disorder_pct": 20.3,
+      "trouble_pct": 35.6,
+      "short_sleep_pct": 43.5,
+      "mean_sbp": 126.6
+    }
+  ],
+  "caffeine_tiers": [
+    {
+      "tier": "Low (<50mg)",
+      "count": 2343,
+      "trouble_pct": 22.7,
+      "short_sleep_pct": 35.3,
+      "mean_sleep_hrs": 6.98
+    },
+    {
+      "tier": "Moderate (50-150mg)",
+      "count": 1563,
+      "trouble_pct": 22.5,
+      "short_sleep_pct": 35.5,
+      "mean_sleep_hrs": 6.98
+    },
+    {
+      "tier": "High (150-300mg)",
+      "count": 1070,
+      "trouble_pct": 29.7,
+      "short_sleep_pct": 38.3,
+      "mean_sleep_hrs": 6.9
+    },
+    {
+      "tier": "Very High (>300mg)",
+      "count": 703,
+      "trouble_pct": 32.3,
+      "short_sleep_pct": 42.7,
+      "mean_sleep_hrs": 6.74
+    }
+  ],
+  "age_tiers": [
+    {
+      "band": "16-25 yrs",
+      "count": 1306,
+      "mean_sleep_hrs": 7.19,
+      "trouble_pct": 11.6,
+      "disorder_pct": 3.1,
+      "short_sleep_pct": 29.3
+    },
+    {
+      "band": "26-39 yrs",
+      "count": 1343,
+      "mean_sleep_hrs": 6.78,
+      "trouble_pct": 20.8,
+      "disorder_pct": 6.7,
+      "short_sleep_pct": 41.1
+    },
+    {
+      "band": "40-59 yrs",
+      "count": 1974,
+      "mean_sleep_hrs": 6.73,
+      "trouble_pct": 29.7,
+      "disorder_pct": 11.7,
+      "short_sleep_pct": 42.4
+    },
+    {
+      "band": "60+ yrs",
+      "count": 1841,
+      "mean_sleep_hrs": 7.14,
+      "trouble_pct": 30.7,
+      "disorder_pct": 11.9,
+      "short_sleep_pct": 32.4
+    }
+  ],
+  "correlation_matrix": {
+    "labels": [
+      "Sleep Hrs",
+      "Trouble Sleep",
+      "Sleep Disorder",
+      "Actigraphy Hrs",
+      "Activity MIMS",
+      "Social Jetlag",
+      "PHQ-9 Mood",
+      "Fatigue",
+      "BMI",
+      "Systolic BP",
+      "Sedentary Min",
+      "Caffeine mg",
+      "Age"
+    ],
+    "matrix": [
+      [
+        1.0,
+        -0.179,
+        -0.101,
+        0.121,
+        -0.074,
+        -0.039,
+        -0.078,
+        -0.103,
+        -0.067,
+        -0.007,
+        0.056,
+        -0.06,
+        0.025
+      ],
+      [
+        -0.179,
+        1.0,
+        0.413,
+        0.062,
+        -0.069,
+        -0.018,
+        0.266,
+        0.282,
+        0.136,
+        0.077,
+        0.02,
+        0.094,
+        0.162
+      ],
+      [
+        -0.101,
+        0.413,
+        1.0,
+        0.058,
+        -0.09,
+        0.004,
+        0.193,
+        0.199,
+        0.221,
+        0.053,
+        0.031,
+        0.072,
+        0.11
+      ],
+      [
+        0.121,
+        0.062,
+        0.058,
+        1.0,
+        0.034,
+        0.057,
+        0.061,
+        0.063,
+        0.013,
+        0.087,
+        0.045,
+        0.009,
+        0.26
+      ],
+      [
+        -0.074,
+        -0.069,
+        -0.09,
+        0.034,
+        1.0,
+        0.055,
+        -0.037,
+        -0.061,
+        -0.101,
+        -0.074,
+        -0.195,
+        0.021,
+        -0.142
+      ],
+      [
+        -0.039,
+        -0.018,
+        0.004,
+        0.057,
+        0.055,
+        1.0,
+        -0.016,
+        -0.012,
+        -0.015,
+        -0.011,
+        0.011,
+        0.021,
+        0.009
+      ],
+      [
+        -0.078,
+        0.266,
+        0.193,
+        0.061,
+        -0.037,
+        -0.016,
+        1.0,
+        0.58,
+        0.135,
+        0.043,
+        0.027,
+        0.046,
+        0.049
+      ],
+      [
+        -0.103,
+        0.282,
+        0.199,
+        0.063,
+        -0.061,
+        -0.012,
+        0.58,
+        1.0,
+        0.134,
+        -0.002,
+        0.077,
+        0.034,
+        0.029
+      ],
+      [
+        -0.067,
+        0.136,
+        0.221,
+        0.013,
+        -0.101,
+        -0.015,
+        0.135,
+        0.134,
+        1.0,
+        0.179,
+        0.068,
+        0.035,
+        0.095
+      ],
+      [
+        -0.007,
+        0.077,
+        0.053,
+        0.087,
+        -0.074,
+        -0.011,
+        0.043,
+        -0.002,
+        0.179,
+        1.0,
+        -0.011,
+        0.045,
+        0.473
+      ],
+      [
+        0.056,
+        0.02,
+        0.031,
+        0.045,
+        -0.195,
+        0.011,
+        0.027,
+        0.077,
+        0.068,
+        -0.011,
+        1.0,
+        -0.037,
+        -0.015
+      ],
+      [
+        -0.06,
+        0.094,
+        0.072,
+        0.009,
+        0.021,
+        0.021,
+        0.046,
+        0.034,
+        0.035,
+        0.045,
+        -0.037,
+        1.0,
+        0.139
+      ],
+      [
+        0.025,
+        0.162,
+        0.11,
+        0.26,
+        -0.142,
+        0.009,
+        0.049,
+        0.029,
+        0.095,
+        0.473,
+        -0.015,
+        0.139,
+        1.0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SomniQ — Multi-Modal Sleep Analysis &amp; ML Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="cursor:pointer;" id="brandHomeBtn">
+      <div class="brand-icon">SQ</div>
+      <div>
+        <h1>SomniQ Sleep Intelligence</h1>
+        <p>Multi-Modal ML &amp; Clinical Analytics across all 9 NHANES Datasets</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-btn active" data-tab="home">Home</button>
+      <button class="nav-btn" data-tab="overview">Overview &amp; Datasets</button>
+      <button class="nav-btn" data-tab="analysis">Cross-Domain Analysis</button>
+      <button class="nav-btn" data-tab="ml">ML Lab &amp; Phenotypes</button>
+      <button class="nav-btn" data-tab="predictor">Live Predictor</button>
+      <button class="nav-btn" data-tab="history" id="navHistoryBtn" style="display:none;">My History</button>
+      <button class="nav-btn" data-tab="cohort">Cohort &amp; Batch</button>
+    </nav>
+
+    <div class="auth-area" id="authArea">
+      <button class="btn btn-secondary btn-sm" id="btnOpenLogin">Sign In</button>
+      <button class="btn btn-sm" id="btnOpenSignup">Create Account</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 0: HOME PAGE -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div>
+          <span class="hero-tag">NHANES Multi-Modal Sleep ML Platform</span>
+          <h2>Data-Driven Sleep Risk Intelligence &amp; Behavioral Diagnostics</h2>
+          <p>
+            SomniQ unifies 9 clinical, actigraphy, mental health, dietary, cardiovascular, and demographic datasets
+            into trained XGBoost, Random Forest, and K-Means ML pipelines — delivering personalized counterfactual
+            risk insights and saved longitudinal tracking.
+          </p>
+          <div class="hero-actions" id="heroAuthActions">
+            <button class="btn" id="heroBtnSignup">Get Started Free</button>
+            <button class="btn btn-secondary" id="heroBtnLogin">Sign In</button>
+            <button class="btn btn-secondary" id="heroBtnDemo">1-Click Demo Account</button>
+            <button class="btn btn-secondary" id="heroBtnExplore">Explore Analytics</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-box">
+            <strong>6,464</strong>
+            <span>Unified Sleep Participants</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>69,018</strong>
+            <span>Actigraphy Day Records</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>4 ML Tasks</strong>
+            <span>XGBoost, RF, HistGB &amp; Logit</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>9 Datasets</strong>
+            <span>91 Engineered Features</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-info" style="margin-bottom:8px;">01 • Multi-Modal Ingestion</span>
+          <h3 class="card-title">All 9 NHANES Domains Unified</h3>
+          <p class="card-sub">Joins Sleep Disorders (SLQ), 24-hour Actigraphy (PAXDAY/PAXHD), PHQ-9 (DPQ), Body Measures (BMX), Blood Pressure (BPX), Physical Activity (PAQ), Diet (DR1TOT), and Demographics (DEMO).</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-purple" style="margin-bottom:8px;">02 • True ML Counterfactuals</span>
+          <h3 class="card-title">Zero Hardcoded Rules</h3>
+          <p class="card-sub">Every risk score and explanation is computed directly by trained ML models — perturbing each modifiable biomarker to compute real XGBoost &amp; Random Forest risk deltas.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-low" style="margin-bottom:8px;">03 • Personal Account &amp; History</span>
+          <h3 class="card-title">Track Assessments Over Time</h3>
+          <p class="card-sub">Create your account or try the instant Demo user to save sleep risk assessments in SQLite, compare longitudinal changes, and run batch CSV scoring.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h3 class="card-title">Ready to Run a Sleep Risk Assessment?</h3>
+            <p class="card-sub" style="margin-bottom:0;">Jump straight into the Live Predictor or inspect the 6,464-participant NHANES benchmarks.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" id="homeGoPredictor">Open Live Predictor</button>
+            <button class="btn btn-secondary" id="homeGoMlLab">View ML Benchmarks</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Unified NHANES Sleep Cohort Overview</h2>
+          <p>Integrating Sleep Questionnaire (SLQ), 69k+ Actigraphy Days (PAXDAY/PAXHD), PHQ-9 (DPQ), Body (BMX), BP (BPX), Activity (PAQ), Diet (DR1TOT), and Demographics (DEMO).</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Sleep Duration Distribution &amp; Trouble Sleeping Curve</h3>
+          <p class="card-sub">Participant counts (bars) vs. Trouble Sleeping &amp; Disorder prevalence (lines) across reported hours.</p>
+          <div class="chart-box" id="chartSleepDist"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Subjective vs. Objective Actigraphy Sleep</h3>
+          <p class="card-sub">Self-reported hours (`SLD010H`) vs. wrist actigraphy sleep wear (`PAXSWMD`), daily MIMS activity, and weekend social jetlag.</p>
+          <div class="chart-box" id="chartActigraphyGap"></div>
+          <div id="actigraphyHighlights" style="margin-top:12px;font-size:13px;color:var(--text-muted);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">All 9 Integrated NHANES Datasets</h3>
+        <p class="card-sub">Every CSV from the uploaded archive is cleaned, feature-engineered, and joined on participant ID (`SEQN`).</p>
+        <div class="table-wrap">
+          <table id="datasetInventoryTable">
+            <thead>
+              <tr>
+                <th>Dataset File</th>
+                <th>Rows</th>
+                <th>Columns</th>
+                <th>Unique Participants</th>
+                <th>Cohort Overlap</th>
+                <th>Coverage %</th>
+                <th>Clinical Domain</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CROSS-DOMAIN ANALYSIS -->
+    <section id="tab-analysis" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Cross-Domain Sleep Data Analysis</h2>
+          <p>Exploring how mental health, cardiometabolic health, caffeine nutrition, age, and actigraphy interact with sleep outcomes.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Mental Health (PHQ-9) Severity vs. Sleep Problems</h3>
+          <p class="card-sub">Higher depression scores (`DPQ_H`) strongly amplify trouble sleeping, short sleep, and diagnosed sleep disorders.</p>
+          <div class="chart-box" id="chartPhq9"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Body Mass Index (`BMX_H`) vs. Sleep Disorder &amp; Trouble</h3>
+          <p class="card-sub">Diagnosed sleep disorder prevalence climbs steeply with obesity class, alongside higher systolic blood pressure (`BPX_H`).</p>
+          <div class="chart-box" id="chartBmi"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Daily Caffeine Intake (`DR1TOT_H`) vs. Sleep Outcomes</h3>
+          <p class="card-sub">Comparing short sleep (&lt;7h) and trouble sleeping across daily dietary caffeine tiers.</p>
+          <div class="chart-box" id="chartCaffeine"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Age Bands (`DEMO_H`) vs. Sleep Duration &amp; Disorders</h3>
+          <p class="card-sub">Sleep disorder diagnoses rise steadily with age while mean sleep hours dip in working-age adults.</p>
+          <div class="chart-box" id="chartAge"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">13 × 13 Cross-Domain Correlation Matrix</h3>
+        <p class="card-sub">Pearson correlations spanning self-reported sleep, actigraphy, PHQ-9 mood, BMI, blood pressure, sedentary time, caffeine, and age.</p>
+        <div id="corrHeatmap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ML LAB & PHENOTYPES -->
+    <section id="tab-ml" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Machine Learning Benchmark Lab &amp; Sleep Phenotypes</h2>
+          <p>4 model families (Logistic/Ridge, Random Forest, HistGradientBoosting, XGBoost) trained strictly on non-leaky multi-domain predictors.</p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="mlTaskPills"></div>
+
+      <div class="card">
+        <h3 class="card-title" id="mlTableTitle">Model Comparison</h3>
+        <p class="card-sub" id="mlTableSub"></p>
+        <div class="table-wrap">
+          <table id="mlBenchmarkTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" id="mlCurveTitle">ROC Curve (Held-Out Test Set)</h3>
+          <p class="card-sub" id="mlCurveSub">Comparing discrimination across all 4 trained pipelines.</p>
+          <div class="chart-box" id="chartMlCurve"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Top 15 Predictive Features (Best Model)</h3>
+          <p class="card-sub">Normalized feature importance colored by source NHANES dataset domain.</p>
+          <div class="chart-box" id="chartFeatureImp"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title" id="cmCardTitle">Best Model Confusion Matrix</h3>
+          <p class="card-sub" id="cmCardSub">Held-out 20% stratified test evaluation.</p>
+          <div id="confusionMatrixBox"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Unsupervised Sleep Phenotypes (K-Means + 2D PCA)</h3>
+          <p class="card-sub">4 data-driven sleep profiles discovered across actigraphy, mood, BMI, blood pressure, caffeine, sedentary time, and age.</p>
+          <div class="chart-box" id="chartPcaClusters"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="phenotypeCards"></div>
+    </section>
+
+    <!-- TAB 4: LIVE RISK PREDICTOR -->
+    <section id="tab-predictor" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Live Multi-Model Sleep Risk Predictor</h2>
+          <p>Any numeric value is accepted (decimals or integers; blank fields auto-impute to cohort medians). Explanations use real ML counterfactual perturbation.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" type="button" id="btnPresetHealthy">Preset: Optimal Sleeper</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="btnPresetHighRisk">Preset: High-Risk Profile</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="btnPresetMedian">Reset to Medians</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Multi-Domain Participant Profile</h3>
+          <p class="card-sub">Enter any clinical, lifestyle, dietary, mood, or actigraphy values. Sign in to auto-save predictions to your history.</p>
+
+          <form id="predictForm" novalidate>
+            <div class="domain-block">
+              <div class="domain-title">Assessment Details</div>
+              <div class="form-grid">
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>Assessment Label (saved to My History when signed in)</label>
+                  <input type="text" id="assessmentLabel" value="Live Sleep Assessment" placeholder="e.g., Baseline Check-in" />
+                </div>
+              </div>
+            </div>
+
+            <div class="domain-block">
+              <div class="domain-title">Demographics (DEMO_H)</div>
+              <div class="form-grid">
+                <div class="field"><label>Age (years)</label><input type="number" step="any" name="age" /></div>
+                <div class="field"><label>Sex</label><select name="female"><option value="0">Male</option><option value="1">Female</option></select></div>
+                <div class="field"><label>Income-to-Poverty Ratio</label><input type="number" step="any" name="income_poverty_ratio" /></div>
+                <div class="field"><label>Married / Partnered</label><select name="married_or_partnered"><option value="1">Yes</option><option value="0">No</option></select></div>
+              </div>
+            </div>
+
+            <div class="domain-block">
+              <div class="domain-title">Mental Health &amp; Daytime Energy (DPQ_H)</div>
+              <div class="form-grid">
+                <div class="field"><label>Daytime Fatigue (0–3)</label><input type="number" step="any" name="dpq_fatigue" /></div>
+                <div class="field"><label>Depressed Mood (0–3)</label><input type="number" step="any" name="dpq_depressed_mood" /></div>
+                <div class="field"><label>Anhedonia / Low Interest (0–3)</label><input type="number" step="any" name="dpq_anhedonia" /></div>
+                <div class="field"><label>PHQ-9 Non-Sleep Score (0–21)</label><input type="number" step="any" name="phq9_non_sleep_score" /></div>
+              </div>
+            </div>
+
+            <div class="domain-block">
+              <div class="domain-title">Body Measures &amp; Vitals (BMX_H + BPX_H)</div>
+              <div class="form-grid">
+                <div class="field"><label>BMI (kg/m²)</label><input type="number" step="any" name="bmi" /></div>
+                <div class="field"><label>Weight (kg)</label><input type="number" step="any" name="weight_kg" /></div>
+                <div class="field"><label>Height (cm)</label><input type="number" step="any" name="height_cm" /></div>
+                <div class="field"><label>Waist Circumference (cm)</label><input type="number" step="any" name="waist_cm" /></div>
+                <div class="field"><label>Systolic BP (mmHg)</label><input type="number" step="any" name="sbp_mean" /></div>
+                <div class="field"><label>Diastolic BP (mmHg)</label><input type="number" step="any" name="dbp_mean" /></div>
+                <div class="field"><label>Resting Pulse (bpm)</label><input type="number" step="any" name="pulse_bpm" /></div>
+              </div>
+            </div>
+
+            <div class="domain-block">
+              <div class="domain-title">Actigraphy &amp; Circadian Schedule (PAXDAY_H)</div>
+              <div class="form-grid">
+                <div class="field"><label>Actigraphy Sleep (hrs/day)</label><input type="number" step="any" name="act_sleep_hours_mean" /></div>
+                <div class="field"><label>Sleep Variability SD (min)</label><input type="number" step="any" name="act_sleep_mins_std" /></div>
+                <div class="field"><label>Weekend-Weekday Shift (min)</label><input type="number" step="any" name="act_social_jetlag_mins" /></div>
+                <div class="field"><label>Daily Activity (MIMS)</label><input type="number" step="any" name="act_mims_mean" /></div>
+              </div>
+            </div>
+
+            <div class="domain-block">
+              <div class="domain-title">Physical Activity &amp; Nutrition (PAQ_H + DR1TOT_H)</div>
+              <div class="form-grid">
+                <div class="field"><label>Vigorous Activity (min/wk)</label><input type="number" step="any" name="paq_vigorous_mins_wk" /></div>
+                <div class="field"><label>Moderate Activity (min/wk)</label><input type="number" step="any" name="paq_moderate_mins_wk" /></div>
+                <div class="field"><label>Sedentary Time (min/day)</label><input type="number" step="any" name="sedentary_mins_day" /></div>
+                <div class="field"><label>Total Screen Time (hrs/day)</label><input type="number" step="any" name="total_screen_hours_day" /></div>
+                <div class="field"><label>Caffeine Intake (mg/day)</label><input type="number" step="any" name="diet_caffeine_mg" /></div>
+                <div class="field"><label>Alcohol Intake (g/day)</label><input type="number" step="any" name="diet_alcohol_g" /></div>
+                <div class="field"><label>Daily Calories (kcal)</label><input type="number" step="any" name="diet_calories_kcal" /></div>
+                <div class="field"><label>Total Sugar (g/day)</label><input type="number" step="any" name="diet_sugar_g" /></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%;padding:12px;font-size:15px;">Run Multi-Model Sleep Risk Prediction</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 class="card-title">Prediction Results &amp; Phenotype Assignment</h3>
+            <p class="card-sub" id="predSubtitle">Run the predictor to compute probabilities across all 4 trained ML pipelines.</p>
+
+            <div class="gauge-grid" id="predGauges">
+              <div class="gauge-box">
+                <div class="kpi-label">Trouble Sleeping Risk</div>
+                <div class="gauge-val" id="resTroubleVal">--</div>
+                <span class="badge badge-info" id="resTroubleTier">Pending</span>
+                <div class="bar-track"><div class="bar-fill" id="resTroubleBar" style="width:0%;background:var(--amber);"></div></div>
+              </div>
+              <div class="gauge-box">
+                <div class="kpi-label">Sleep Disorder Risk</div>
+                <div class="gauge-val" id="resDisorderVal">--</div>
+                <span class="badge badge-info" id="resDisorderTier">Pending</span>
+                <div class="bar-track"><div class="bar-fill" id="resDisorderBar" style="width:0%;background:var(--rose);"></div></div>
+              </div>
+              <div class="gauge-box">
+                <div class="kpi-label">Short Sleep (&lt;7h) Risk</div>
+                <div class="gauge-val" id="resShortVal">--</div>
+                <span class="badge badge-info" id="resShortTier">Pending</span>
+                <div class="bar-track"><div class="bar-fill" id="resShortBar" style="width:0%;background:var(--cyan);"></div></div>
+              </div>
+              <div class="gauge-box">
+                <div class="kpi-label">Expected Sleep Duration</div>
+                <div class="gauge-val" id="resHoursVal">--</div>
+                <span class="badge badge-purple" id="resClusterBadge">Phenotype Pending</span>
+                <div class="bar-track"><div class="bar-fill" id="resHoursBar" style="width:0%;background:var(--emerald);"></div></div>
+              </div>
+            </div>
+            <div id="savedHistoryNotice" style="font-size:12.5px;color:var(--emerald);"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">ML Feature Sensitivity Attribution</h3>
+            <p class="card-sub">Actual change in ML model predictions when each feature shifts from the healthy cohort baseline to your input.</p>
+            <div class="table-wrap">
+              <table id="driversTable">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Input vs Baseline</th>
+                    <th>Δ Trouble</th>
+                    <th>Δ Disorder</th>
+                    <th>Δ Sleep</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td colspan="5" style="color:var(--text-muted);">Submit profile to compute ML sensitivity.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">ML Counterfactual Optimization Insights</h3>
+            <p class="card-sub">Simulated risk reductions computed directly from the trained XGBoost &amp; Random Forest pipelines.</p>
+            <ul class="rec-list" id="recList">
+              <li style="color:var(--text-muted);">Model-simulated counterfactuals will appear here.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MY HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>My Saved Sleep Assessments</h2>
+          <p>Longitudinal assessment history persisted for your signed-in account.</p>
+        </div>
+        <button class="btn btn-sm" id="btnNewAssessmentFromHistory">+ New Assessment</button>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table id="historyTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Label</th>
+                <th>Trouble Risk</th>
+                <th>Disorder Risk</th>
+                <th>Short Sleep</th>
+                <th>Predicted Hours</th>
+                <th>Phenotype</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: COHORT EXPLORER & BATCH -->
+    <section id="tab-cohort" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>NHANES Cohort Explorer &amp; Batch CSV Scoring</h2>
+          <p>Browse all 6,464 merged participant records, load any individual into the Live Predictor, or score a custom CSV batch.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Batch CSV ML Scoring</h3>
+        <p class="card-sub">Upload a CSV with any subset of NHANES engineered columns (missing columns are auto-imputed with training medians) and download predictions from all 4 ML models.</p>
+        <div class="toolbar">
+          <input type="file" id="batchFileInput" accept=".csv" />
+          <button class="btn" id="btnRunBatch">Score Uploaded CSV</button>
+          <button class="btn btn-secondary" id="btnDownloadTemplate">Download Sample CSV Template</button>
+          <span id="batchStatus" style="font-size:13px;color:var(--text-muted);"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Participant Cohort Filter (6,464 Merged Records)</h3>
+        <div class="toolbar">
+          <input type="text" id="filterSeqn" placeholder="Search SEQN ID..." />
+          <select id="filterCluster">
+            <option value="">All Sleep Phenotypes</option>
+          </select>
+          <select id="filterTrouble">
+            <option value="">Trouble Sleeping: All</option>
+            <option value="1">Trouble Sleeping: Yes</option>
+            <option value="0">Trouble Sleeping: No</option>
+          </select>
+          <select id="filterDisorder">
+            <option value="">Sleep Disorder: All</option>
+            <option value="1">Sleep Disorder: Yes</option>
+            <option value="0">Sleep Disorder: No</option>
+          </select>
+          <select id="filterSleepCat">
+            <option value="">All Sleep Durations</option>
+            <option value="Very Short (<6h)">Very Short (&lt;6h)</option>
+            <option value="Insufficient (6-6.9h)">Insufficient (6-6.9h)</option>
+            <option value="Optimal (7-9h)">Optimal (7-9h)</option>
+            <option value="Long (>9h)">Long (&gt;9h)</option>
+          </select>
+          <button class="btn btn-sm" id="btnApplyFilter">Apply Filters</button>
+        </div>
+
+        <div id="cohortSliceSummary" style="font-size:13px;color:var(--cyan);margin-bottom:12px;"></div>
+
+        <div class="table-wrap">
+          <table id="cohortTable">
+            <thead>
+              <tr>
+                <th>SEQN</th>
+                <th>Age / Sex</th>
+                <th>Sleep (Self / Act)</th>
+                <th>Trouble</th>
+                <th>Disorder</th>
+                <th>PHQ-9</th>
+                <th>BMI</th>
+                <th>SBP</th>
+                <th>Caffeine</th>
+                <th>Health Index</th>
+                <th>Phenotype</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <span id="paginationInfo" style="font-size:13px;color:var(--text-muted);"></span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" id="btnPrevPage">Previous</button>
+            <button class="btn btn-secondary btn-sm" id="btnNextPage">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseAuthModal" aria-label="Close">&times;</button>
+      <div style="margin-bottom:14px;">
+        <h3 style="margin:0;font-size:20px;">Welcome to SomniQ</h3>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">Sign in or create an account to save your sleep assessments.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin" type="button">Sign In</button>
+        <button class="auth-tab" id="authTabSignup" type="button">Create Account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field" style="margin-bottom:12px;">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Sign In</button>
+      </form>
+
+      <form id="signupForm" style="display:none;">
+        <div class="field" style="margin-bottom:10px;">
+          <label>Full Name</label>
+          <input type="text" id="signupName" required placeholder="Alex Morgan" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>Password (min 6 characters)</label>
+          <input type="password" id="signupPassword" required minlength="6" placeholder="Create password" />
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Create Account</button>
+      </form>
+
+      <div class="auth-msg error" id="authErrorMsg"></div>
+
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);text-align:center;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnModalDemo" style="width:100%;">1-Click Demo Sign-In (demo@somniq.ai)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
